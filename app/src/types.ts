@@ -30,6 +30,8 @@ export interface Rota {
   pontos: LatLng[]
   distancia: number   // metros
   pontuacao: number   // distância ponderada pela segurança (menor = melhor)
+  metrosSeguros: number    // metros perto de trechos seguros (peso < 1)
+  metrosPerigosos: number  // metros perto de trechos perigosos (peso > 1)
   avisos: string[]
   simulada: boolean   // true quando veio da rota de reserva ou linha reta
 }

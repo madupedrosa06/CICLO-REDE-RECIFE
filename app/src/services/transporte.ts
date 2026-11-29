@@ -32,6 +32,24 @@ export function paradasProximas(ponto: LatLng, raio = 2000) {
     .sort((a, b) => a.dist - b.dist)
 }
 
+/** v0.2 (RN14): distância máxima, em metros, entre a estação de devolução e o destino. */
+export const LIMITE_DEVOLUCAO = 800
+
+/**
+ * v0.2 (RF09, RN13, RN14): estação MOVE RECIFE mais próxima do destino, para devolver o patinete.
+ * Compara a distância em linha reta até todas as estações cadastradas e fica com a menor.
+ * Se a menor passar de 800 m, devolve null (o app mostra o aviso e mantém a rota normal).
+ */
+export function estacaoParaDevolver(destino: LatLng): { estacao: Estacao; dist: number } | null {
+  let melhor: { estacao: Estacao; dist: number } | null = null
+  for (const e of estacoes) {
+    const dist = distancia(destino, [e.lat, e.lng])
+    if (!melhor || dist < melhor.dist) melhor = { estacao: e, dist }
+  }
+  if (!melhor || melhor.dist > LIMITE_DEVOLUCAO) return null
+  return melhor
+}
+
 /** Área mais perto de uma localização (usado no botão "Usar minha localização"). */
 export function areaMaisProxima(ponto: LatLng): Area {
   return [...areas].sort((a, b) => distancia(ponto, a.centro) - distancia(ponto, b.centro))[0]

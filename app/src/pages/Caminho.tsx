@@ -6,9 +6,9 @@ import { Fundo } from '../components/Fundo'
 import { Cabecalho, Rodape, SeloExemplo } from '../components/Moldura'
 import { BotoesOperadora } from '../components/BotoesOperadora'
 import { iconeEstacao, iconeParada, iconeVoce } from '../components/icones'
-import { buscarEstacao, buscarParada, paradasProximas } from '../services/transporte'
+import { buscarEstacao, buscarParada, estacaoParaDevolver, paradasProximas } from '../services/transporte'
 import { buscarEndereco, calcularRotas, type ResultadoRotas } from '../services/rotas'
-import { formatarDistancia, minutos } from '../lib/geo'
+import { formatarDistancia, minutos, percentualAMais } from '../lib/geo'
 import type { LatLng, Rota } from '../types'
 
 function Enquadrar({ pontos }: { pontos: LatLng[] }) {
@@ -29,6 +29,8 @@ export default function Caminho() {
   const destino: { nome: string; ponto: LatLng } | null = parada
     ? { nome: parada.nome, ponto: [parada.lat, parada.lng] }
     : endLat && endLng ? { nome: endNome ?? 'Endereço escolhido', ponto: [Number(endLat), Number(endLng)] } : null
+
+  const devolver = destino ? estacaoParaDevolver(destino.ponto) : null
 
   const [rotas, setRotas] = useState<ResultadoRotas | null>(null)
   const [carregando, setCarregando] = useState(false)
@@ -69,7 +71,7 @@ export default function Caminho() {
   return (
     <main>
       <Cabecalho titulo="Melhor caminho seguro" subtitulo={`Saindo da ${estacao.nome}`} voltar={`/estacao/${estacao.id}`} />
-      <div className="max-w-md mx-auto px-4 py-4 space-y-4">
+      <div className="max-w-md lg:max-w-6xl mx-auto px-4 py-4 space-y-4 lg:space-y-0 lg:grid lg:grid-cols-[minmax(0,1fr)_420px] lg:gap-5 lg:items-start lg:[&>*]:col-start-2">
         <section className="cartao p-4 space-y-3">
           <h2 className="font-titulo text-lg font-bold text-azul">Para onde você vai?</h2>
           <label className="block text-sm font-semibold" htmlFor="destino">Escolha uma parada</label>
@@ -82,7 +84,7 @@ export default function Caminho() {
           <form onSubmit={procurar} className="flex gap-2">
             <label htmlFor="endereco" className="sr-only">Ou digite um endereço</label>
             <input id="endereco" value={busca} onChange={e => setBusca(e.target.value)} placeholder="Ou digite um endereço"
-              className="flex-1 min-h-[48px] rounded-xl border-2 border-azul/30 px-3" />
+              className="flex-1 min-w-0 min-h-[48px] rounded-xl border-2 border-azul/30 px-3" />
             <button className="botao-azul" type="submit">Buscar</button>
           </form>
           {msgBusca && <p className="text-sm" role="status">{msgBusca}</p>}
@@ -102,15 +104,16 @@ export default function Caminho() {
 
         {destino && (
           <>
-            <div className="cartao overflow-hidden">
-              <div className="h-72 relative">
+            <div className="cartao overflow-hidden lg:!col-start-1 lg:row-start-1 lg:row-span-8 lg:sticky lg:top-4">
+              <div className="h-72 lg:h-[calc(100vh-140px)] lg:min-h-[420px] relative">
                 <MapContainer center={origem} zoom={15} className="absolute inset-0" zoomControl={false}>
                   <Fundo />
                   <Marker position={origem} icon={iconeEstacao(estacao.cor, true)} />
                   <Marker position={destino.ponto} icon={parada ? iconeParada(parada.tipo) : iconeVoce} />
+                  {devolver && devolver.estacao.id !== estacao.id && <Marker position={[devolver.estacao.lat, devolver.estacao.lng]} icon={iconeEstacao(devolver.estacao.cor)} />}
                   {outra && !iguais && <Polyline positions={outra.pontos} pathOptions={{ color: '#8A8F99', weight: 5, dashArray: '8 8', opacity: .8 }} />}
                   {principal && <Polyline positions={principal.pontos} pathOptions={{ color: mostrar === 'segura' ? '#1F4E8C' : '#B5532F', weight: 7 }} />}
-                  {principal && <Enquadrar pontos={[origem, destino.ponto, ...principal.pontos]} />}
+                  {principal && <Enquadrar pontos={[origem, destino.ponto, ...principal.pontos, ...(devolver ? [[devolver.estacao.lat, devolver.estacao.lng] as LatLng] : [])]} />}
                 </MapContainer>
                 {carregando && <div className="absolute inset-0 z-[500] grid place-items-center bg-white/60 font-semibold">Calculando caminho…</div>}
               </div>
@@ -123,7 +126,30 @@ export default function Caminho() {
                   <OpcaoRota titulo="⚡ Mais curto" rota={rotas.curta} ativo={mostrar === 'curta'} onClick={() => setMostrar('curta')} cor="#B5532F" />
                 </div>
                 {iguais && <p className="text-sm">Boa notícia: aqui o caminho mais curto já é o mais seguro.</p>}
+                {!iguais && (
+                  <p className="text-sm text-tinta/80" data-teste="conferencia">
+                    {percentualAMais(rotas.segura.distancia, rotas.curta.distancia) < 1
+                      ? <>O mais seguro tem quase a mesma distância, mas passa por trechos mais seguros.</>
+                      : <>O mais seguro é {percentualAMais(rotas.segura.distancia, rotas.curta.distancia)}% mais longo, mas evita os trechos de mais risco.</>}
+                  </p>
+                )}
                 {principal?.simulada && <SeloExemplo>rota aproximada (sem conexão com o serviço de rotas)</SeloExemplo>}
+
+                <section className="cartao p-4" aria-live="polite" data-teste="devolver">
+                  <h3 className="font-titulo text-lg font-bold text-azul">Onde devolver o patinete</h3>
+                  {devolver ? (
+                    <div className="mt-2 text-sm space-y-1">
+                      <p>Deixe o patinete na estação <strong>{devolver.estacao.nome}</strong>.</p>
+                      <p>Da estação até {destino.nome}: <strong>{formatarDistancia(devolver.dist)}</strong>, 🚶 <strong>{minutos(devolver.dist, 'pe')} min</strong> a pé.</p>
+                      <p className="text-xs text-tinta/60">{devolver.estacao.referencia}</p>
+                    </div>
+                  ) : (
+                    <div className="mt-2 text-sm space-y-1">
+                      <p className="font-semibold">Nenhuma estação MOVE RECIFE perto do destino</p>
+                      <p className="text-tinta/70">Não há estação a até 800 m. Siga o caminho acima e estacione sem bloquear a calçada.</p>
+                    </div>
+                  )}
+                </section>
 
                 <section className="cartao p-4">
                   <h3 className="font-titulo text-lg font-bold text-azul">No caminho</h3>
@@ -132,7 +158,6 @@ export default function Caminho() {
                       {principal.avisos.map(a => <li key={a} className="flex gap-2"><span aria-hidden="true">•</span>{a}</li>)}
                     </ul>
                   ) : <p className="text-sm mt-2 text-tinta/70">Sem avisos cadastrados para esse trajeto. Atenção nas travessias.</p>}
-                  <p className="text-xs text-tinta/60 mt-3">Avisos de segurança: dados de exemplo, editáveis em trechos-seguranca.json.</p>
                 </section>
 
                 <section className="space-y-2">

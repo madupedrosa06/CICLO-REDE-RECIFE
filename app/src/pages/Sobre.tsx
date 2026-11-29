@@ -18,7 +18,7 @@ export default function Sobre() {
           <li>Mapa e rotas: OpenStreetMap e OSRM.</li>
         </ul>
         <p className="text-sm bg-ocre/15 border border-ocre/40 rounded-xl p-3">Horários, disponibilidade de patinetes e preços vêm das operadoras e podem mudar. Confira sempre no app da operadora antes de destravar.</p>
-        <p className="text-sm text-tinta/70">Projeto Integrador · CESAR School · Recife, 2026.</p>
+        <p className="text-sm text-tinta/70">Versão 0.2 · Projeto Integrador · CESAR School · Recife, 2026.</p>
       </article>
       <Rodape />
     </main>

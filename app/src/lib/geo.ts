@@ -37,12 +37,27 @@ export function distanciaALinha(p: LatLng, linha: LatLng[]): number {
   return min
 }
 
-export function formatarDistancia(m: number): string {
-  return m < 1000 ? `${Math.round(m / 10) * 10} m` : `${(m / 1000).toFixed(1).replace('.', ',')} km`
+/**
+ * Distância como aparece na tela (RNF04): até 1 km, de 10 em 10 m; acima, de 100 em 100 m.
+ * v0.2: o tempo passa a ser calculado com esse mesmo valor, para a conta feita à mão
+ * a partir da tela bater com o app (correção do T05).
+ */
+export function arredondarDistancia(m: number): number {
+  return m < 1000 ? Math.round(m / 10) * 10 : Math.round(m / 100) * 100
 }
 
-/** Minutos estimados: patinete ~12 km/h, a pé ~4,5 km/h. */
+export function formatarDistancia(m: number): string {
+  const r = arredondarDistancia(m)
+  return r < 1000 ? `${r} m` : `${(r / 1000).toFixed(1).replace('.', ',')} km`
+}
+
+/** Minutos estimados (RN09): patinete 12 km/h, a pé 4,5 km/h, arredondado, mínimo 1 min. */
 export function minutos(m: number, modo: 'patinete' | 'pe'): number {
   const kmh = modo === 'patinete' ? 12 : 4.5
-  return Math.max(1, Math.round((m / 1000 / kmh) * 60))
+  return Math.max(1, Math.round((arredondarDistancia(m) / 1000 / kmh) * 60))
+}
+
+/** Quanto, em %, a rota a é maior que a rota b (RN08: o mais seguro pode ter até 60% a mais). */
+export function percentualAMais(a: number, b: number): number {
+  return b > 0 ? Math.round(((a - b) / b) * 100) : 0
 }

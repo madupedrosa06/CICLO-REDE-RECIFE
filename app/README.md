@@ -22,7 +22,7 @@ Abra o endereço que aparecer (normalmente http://localhost:5173). Para ver no c
 | `/` | Início, escolha Recife Antigo ou Boa Viagem, ou use a localização |
 | `/mapa/recife-antigo` e `/mapa/boa-viagem` | Mapa com estações, paradas de ônibus, metrô, táxi e patinetes, com filtros |
 | `/estacao/:id` | Página da estação (é o que abre pelo QR code) |
-| `/caminho/:id?para=:parada` | Melhor caminho seguro, comparando o mais seguro com o mais curto |
+| `/caminho/:id?para=:parada` | Melhor caminho seguro, comparando o mais seguro com o mais curto, e onde devolver o patinete perto do destino (v0.2) |
 | `/painel` | Corridas iniciadas, QR codes abertos e comissão estimada (10% sobre R$ 9,10) |
 | `/sobre` | Sobre o projeto e fontes dos dados |
 
@@ -49,6 +49,12 @@ As coordenadas são aproximadas.
 4. Sem internet, usa a rota de reserva do JSON ou uma linha reta, e avisa na tela.
 
 Código em `src/services/rotas.ts`.
+
+O tempo (12 km/h de patinete, 4,5 km/h a pé) é calculado com a mesma distância mostrada na tela, para a conta feita à mão bater com o app (v0.2).
+
+## Onde devolver o patinete (v0.2)
+
+Em `src/services/transporte.ts`, `estacaoParaDevolver(destino)` compara o destino com todas as estações e fica com a mais perto em linha reta. Se ela estiver a mais de 800 m (`LIMITE_DEVOLUCAO`), não indica nenhuma e a tela mostra "Nenhuma estação MOVE RECIFE perto do destino", mantendo a rota.
 
 ## Integração com Jet e Whoosh
 

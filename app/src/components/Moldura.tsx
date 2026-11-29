@@ -1,8 +1,7 @@
 import { Link } from 'react-router-dom'
 import type { ReactNode } from 'react'
-import { Sobrados } from './Sobrados'
 
-/** Cabeçalho com sobrados + faixa de azulejo, usado nas telas internas. */
+/** Cabeçalho azul com faixa de azulejo, usado nas telas internas. */
 export function Cabecalho({ titulo, voltar = '/', subtitulo }: { titulo: string; voltar?: string; subtitulo?: string }) {
   return (
     <header className="bg-azul text-white relative overflow-hidden">
@@ -16,7 +15,6 @@ export function Cabecalho({ titulo, voltar = '/', subtitulo }: { titulo: string;
           {subtitulo && <p className="text-xs text-white/80 truncate">{subtitulo}</p>}
         </div>
       </div>
-      <Sobrados className="w-full h-10 opacity-30 -mt-4 block" />
       <div className="faixa-azulejo" />
     </header>
   )
