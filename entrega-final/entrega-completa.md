@@ -131,10 +131,10 @@ _Em negrito, o que é novo ou mudou na v0.2. Os demais seguem iguais à v0.1._
 | 16/11/2026 | Planejamento da v0.1 | Requisitos, regras, critérios, escopo e backlog. | [entrega-1](https://github.com/madupedrosa06/CICLO-REDE-RECIFE/tree/main/entrega-1) |
 | 24/11/2026 | v0.1 publicada | Código do app e publicação no GitHub Pages. | commit [817ebb8](https://github.com/madupedrosa06/CICLO-REDE-RECIFE/commit/817ebb8) |
 | 23 e 24/11/2026 | Testes da v0.1 | T01 a T08 executados; T05 aprovado com observação; T04 no link publicado. | [entrega-2](https://github.com/madupedrosa06/CICLO-REDE-RECIFE/tree/main/entrega-2), commit [f4e0deb](https://github.com/madupedrosa06/CICLO-REDE-RECIFE/commit/f4e0deb) |
-| 29/11/2026 | v0.2 | Onde devolver o patinete, exceção dos 800 m, correção do tempo e do Mais seguro, links diretos dos testes. | commit da v0.2 (link na seção 10) |
+| 29/11/2026 | v0.2 | Onde devolver o patinete, exceção dos 800 m, correção do tempo e do Mais seguro, links diretos dos testes. | [6e9161a](https://github.com/madupedrosa06/CICLO-REDE-RECIFE/commit/6e9161a5d8d7819399de4c947a8cda06acaa4abc) |
 | 29 e 30/11/2026 | Testes da v0.2 | Reexecução do T01 ao T08 e novos T09 a T13. | [entrega-final](https://github.com/madupedrosa06/CICLO-REDE-RECIFE/tree/main/entrega-final) |
 
-**Referência preservada da v0.1.** A v0.1 continua no repositório: a documentação nas pastas entrega-1 e entrega-2 (não foram apagadas nem renomeadas) e o código na tag [v0.1](https://github.com/madupedrosa06/CICLO-REDE-RECIFE/tree/v0.1), que aponta para o commit f4e0deb, o último antes da v0.2. Para ver o código da v0.1: abrir o link da tag ou rodar git checkout v0.1.
+**Referência preservada da v0.1.** A v0.1 continua no repositório: a documentação nas pastas entrega-1 e entrega-2 (não foram apagadas nem renomeadas) e o código na tag [v0.1](https://github.com/madupedrosa06/CICLO-REDE-RECIFE/tree/v0.1) (o mesmo que o commit [f4e0deb](https://github.com/madupedrosa06/CICLO-REDE-RECIFE/tree/f4e0deb)), que aponta para o commit f4e0deb, o último antes da v0.2. Para ver o código da v0.1: abrir o link da tag ou rodar git checkout v0.1.
 
 ## 8 Casos de teste
 
@@ -189,7 +189,7 @@ O grupo usou o Claude para gerar uma primeira versão do código da v0.2 a parti
 
 | Integrante | O que fez na v0.2 | Requisitos e regras | Testes | Link do commit |
 |---|---|---|---|---|
-| Maria Eduarda<br>@madupedrosa06 | Implementação da v0.2 (devolução, exceção, correção do tempo, links dos testes), publicação e documento final. | RF09, RF10, RN09, RN13 a RN15, RNF07 | T04 e T06 | commit da v0.2 |
+| Maria Eduarda<br>@madupedrosa06 | Implementação da v0.2 (devolução, exceção, correção do tempo, links dos testes), publicação e documento final. | RF09, RF10, RN09, RN13 a RN15, RNF07 | T04 e T06 | [6e9161a](https://github.com/madupedrosa06/CICLO-REDE-RECIFE/commit/6e9161a5d8d7819399de4c947a8cda06acaa4abc) |
 | José Elton<br>@Elton2007 | Requisitos atualizados (seção 2) e reexecução dos testes de início, mapa e borda de 800 m. | RF01, RF02, RF09, RN14 | T01, T02 e T11 | a preencher |
 | Yasmin Barbosa<br>@ybs2cesarschool | Regras RN13 a RN15 (seção 3) e testes da estação e da devolução. | RF03, RF09, RN04, RN12, RN13 | T03 e T09 | a preencher |
 | João Pedro Barros<br>@JPBarros27 | Critérios atualizados (seção 4) e reexecução do T05, que estava errado na v0.1, conferindo a correção à mão. | RF05, RF10, RN08, RN09, RN15 | T05 e T10 | a preencher |
