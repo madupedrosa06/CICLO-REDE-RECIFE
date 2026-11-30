@@ -204,4 +204,4 @@ _Cada integrante enviou, no próprio commit, o registro de teste e os prints em 
 
 **Aplicação.** https://madupedrosa06.github.io/CICLO-REDE-RECIFE/ (links dos testes na seção 9 do documento)
 
-**Slides da apresentação.** https://docs.google.com/presentation/d/1suPnatVslgFkaCjHN4alfcLaRKaMubbmS76rKCfkI10/edit
+**Slides da apresentação.** https://docs.google.com/presentation/d/1k_7_K2UVBQ4tXsJxuMOCYxfWAuPAyvwKILFrPGN12Ps/edit
