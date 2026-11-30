@@ -190,7 +190,7 @@ O grupo usou o Claude para gerar uma primeira versão do código da v0.2 a parti
 
 | Integrante | O que fez na v0.2 | Requisitos e regras | Testes | Link do commit |
 |---|---|---|---|---|
-| Maria Eduarda<br>@madupedrosa06 | Implementação da v0.2 (devolução, exceção, correção do tempo, links dos testes), publicação e documento final. | RF09, RF10, RN09, RN13 a RN15, RNF07 | T04 e T06 | [6e9161a](https://github.com/madupedrosa06/CICLO-REDE-RECIFE/commit/6e9161a5d8d7819399de4c947a8cda06acaa4abc) |
+| Maria Eduarda<br>@madupedrosa06 | Implementação da v0.2 (devolução, exceção, correção do tempo, links dos testes), publicação e documento final. | RF09, RF10, RN09, RN13 a RN15, RNF07 | T04 e T06 | [6e9161a](https://github.com/madupedrosa06/CICLO-REDE-RECIFE/commit/6e9161a5d8d7819399de4c947a8cda06acaa4abc), testes [49b208f](https://github.com/madupedrosa06/CICLO-REDE-RECIFE/commit/49b208f0f386d2c9faaac5e217e6ff3221226eea) |
 | José Elton<br>@Elton2007 | Requisitos atualizados (seção 2) e reexecução dos testes de início, mapa e borda de 800 m. | RF01, RF02, RF09, RN14 | T01, T02 e T11 | a preencher |
 | Yasmin Barbosa<br>@ybs2cesarschool | Regras RN13 a RN15 (seção 3) e testes da estação e da devolução. | RF03, RF09, RN04, RN12, RN13 | T03 e T09 | a preencher |
 | João Pedro Barros<br>@JPBarros27 | Critérios atualizados (seção 4) e reexecução do T05, que estava errado na v0.1, conferindo a correção à mão. | RF05, RF10, RN08, RN09, RN15 | T05 e T10 | a preencher |
