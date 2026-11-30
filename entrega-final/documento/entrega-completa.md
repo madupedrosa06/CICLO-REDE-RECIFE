@@ -196,7 +196,7 @@ O grupo usou o Claude para gerar uma primeira versão do código da v0.2 a parti
 | João Pedro Barros<br>@JPBarros27 | Critérios atualizados (seção 4) e reexecução do T05, que estava errado na v0.1, conferindo a correção à mão. | RF05, RF10, RN08, RN09, RN15 | T05 e T10 | a preencher |
 | João Perrelli<br>@joaopptlc | Escopo da v0.2 (seção 5), testes do painel e da exceção. | RF08, RF09, RN05, RN11, RN14 | T07, T08, T12 e T13 | a preencher |
 
-_Cada integrante envia o seu registro de teste em entrega-final/testes/(nome).md, no próprio commit. O link entra nesta tabela depois do envio._
+_Cada integrante envia, no próprio commit, o registro de teste e os prints em entrega-final/testes e a sua parte em entrega-final/partes-individuais/(nome).md. O link entra nesta tabela depois do envio._
 
 ### Links
 

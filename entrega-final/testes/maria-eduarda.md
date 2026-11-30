@@ -1,6 +1,6 @@
 # Testes de Maria Eduarda (v0.2)
 
-[Voltar ao documento final](../entrega-completa.md)
+[Voltar ao documento final](../documento/entrega-completa.md)
 
 Testes da seção 8 sob minha responsabilidade: **T04, T06**. O link direto de cada caso está na seção 9 do documento final.
 
