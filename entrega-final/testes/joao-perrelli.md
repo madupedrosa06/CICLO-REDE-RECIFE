@@ -14,5 +14,3 @@ Testes da seção 8 sob minha responsabilidade: **T07, T08, T12, T13**. O link d
 **Como foi executado.** Reexecutado por mim no link publicado da v0.2, em 30/11/2026, no navegador do celular. (Antes, uma primeira rodada foi executada com auxílio de ferramenta de IA em 29/11/2026, com o app rodando localmente.)
 
 **Evidência.** Prints em [entrega-final/testes](./): T07.png, T08.png, T04-T05-T12.png, T13.png.
-
-**Situação.** Se o resultado no link publicado for diferente do observado acima, troque a coluna Resultado observado pelo que apareceu e escreva a correção necessária.
