@@ -1,0 +1,11 @@
+# Parte individual · João Perrelli (@joaopptlc)
+
+**O que fiz.** Atualizei o escopo da v0.2 (o que entrou e o que continua fora) e executei os testes do painel, da estação inexistente e da exceção da devolução.
+
+**Requisitos e regras.** RF08, RF09, RN05, RN11 e RN14.
+
+**Como testei.** T07 (3 Jet e 2 Whoosh na Marco Zero: 5 corridas e R$ 4,55; 5 × 9,10 × 10% = 4,55), T08 (/estacao/xyz mostra "Estação não encontrada"), T12 (Joana Bezerra até a Rua Imperial: aviso "Nenhuma estação MOVE RECIFE perto do destino" e a rota continua) e T13 (destino a 801 m: aviso). O registro e os prints estão em [testes/joao-perrelli.md](../testes/joao-perrelli.md).
+
+**Revisão da IA.** Conferi que, na exceção, o app não indica estação nenhuma e não some com a rota, como pede a RN14.
+
+**Commits anteriores.** 94f15e5 (escopo), a17d66e e 81cefe2 (testes).
