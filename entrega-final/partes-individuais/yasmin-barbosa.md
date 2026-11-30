@@ -6,7 +6,7 @@
 
 **Como testei.** T03 (Joana Bezerra pelo QR: 16 vagas, paradas com distância e 1 leitura no painel) e T09 (Shopping Recife até a Parada Conselheiro Aguiar: o app indica a Av. Domingos Ferreira, 490 m, 7 min a pé). O registro e os prints estão em [testes/yasmin-barbosa.md](../testes/yasmin-barbosa.md).
 
-**Revisão da IA.** Conferi que o código compara o destino com todas as estações cadastradas, e não só com as da área, como diz a RN13.
+**Revisão da IA.** Conferi que o código compara o destino com todas as estações cadastradas, e não só com as da área, como diz a RN13, que foi importante para o progresso.
 
 **Commits da v0.2.** Testes: [8e6eac2](https://github.com/madupedrosa06/CICLO-REDE-RECIFE/commit/8e6eac218f23ca5283f89ed3b64d268dc781033a). Parte individual: [06786b2](https://github.com/madupedrosa06/CICLO-REDE-RECIFE/commit/06786b20fda34505084b31bfe692d4e4258419cf).
 
