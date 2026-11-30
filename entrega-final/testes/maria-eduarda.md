@@ -11,4 +11,4 @@ Testes da seção 8 sob minha responsabilidade: **T04, T06**. O link direto de c
 
 **Como foi executado.** Executado por mim no link publicado da v0.2, em 29/11/2026, no navegador do computador. (Antes, uma primeira rodada foi executada com auxílio de ferramenta de IA em 29/11/2026, com o app rodando localmente.)
 
-**Evidência.** Prints em [entrega-final/testes](./): T04-publicado.png (link publicado) e T04-T05-T12.png (primeira rodada).
+**Evidência.** Print em [entrega-final/testes](./): T04-publicado.png (link publicado).
