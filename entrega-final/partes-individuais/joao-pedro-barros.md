@@ -6,7 +6,7 @@
 
 **Como testei.** T05: no link publicado, Mais seguro 3,8 km e Mais curto 3,3 km. 3,8 ÷ 12 × 60 = 19 min e 3,8 ÷ 4,5 × 60 = 51 min; 3,3 ÷ 12 × 60 = 16,5, ou 17 min, e 3,3 ÷ 4,5 × 60 = 44 min, iguais à tela; o Mais seguro é 15% mais longo, abaixo de 60%. T10: Marco Zero até o Terminal Dantas Barreto indica a Estação Recife (metrô), 510 m, 7 min a pé. O registro e os prints estão em [testes/joao-pedro-barros.md](../testes/joao-pedro-barros.md).
 
-**Revisão da IA.** Conferi a conta dos tempos à mão e as distâncias dos CA11 e CA12 com as coordenadas dos arquivos de dados.
+**Revisão da IA.** Conferi a conta dos tempos à mão e as distâncias dos CA11 e CA12 com as coordenadas dos arquivos de dados, utilizando o claude.
 
 **Commits da v0.2.** Testes: [c59aec4](https://github.com/madupedrosa06/CICLO-REDE-RECIFE/commit/c59aec45ecbca2f2b7e505f4912b56a1fb1ced19). Parte individual: [04239cb](https://github.com/madupedrosa06/CICLO-REDE-RECIFE/commit/04239cb191f0495c9f6ac5ec31ca673130383a7e).
 
