@@ -54,10 +54,14 @@ export function formatarDistancia(m: number): string {
 /** Minutos estimados (RN09): patinete 12 km/h, a pé 4,5 km/h, arredondado, mínimo 1 min. */
 export function minutos(m: number, modo: 'patinete' | 'pe'): number {
   const kmh = modo === 'patinete' ? 12 : 4.5
-  return Math.max(1, Math.round((arredondarDistancia(m) / 1000 / kmh) * 60))
+  // conta em números inteiros (metros × 60 ÷ metros por hora) para 3,3 km ÷ 12 km/h dar 16,5 exato e arredondar para 17,
+  // como na conta à mão; com 3,3 / 12 * 60 o computador chega a 16,4999... e arredondava para 16
+  return Math.max(1, Math.round((arredondarDistancia(m) * 60) / (kmh * 1000)))
 }
 
 /** Quanto, em %, a rota a é maior que a rota b (RN08: o mais seguro pode ter até 60% a mais). */
 export function percentualAMais(a: number, b: number): number {
-  return b > 0 ? Math.round(((a - b) / b) * 100) : 0
+  // usa as distâncias mostradas na tela, para bater com a conta à mão (3,8 km e 3,3 km dão 15%)
+  const ra = arredondarDistancia(a), rb = arredondarDistancia(b)
+  return rb > 0 ? Math.round(((ra - rb) * 100) / rb) : 0
 }
