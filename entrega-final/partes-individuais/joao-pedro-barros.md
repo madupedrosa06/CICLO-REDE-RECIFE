@@ -8,4 +8,6 @@
 
 **Revisão da IA.** Conferi a conta dos tempos à mão e as distâncias dos CA11 e CA12 com as coordenadas dos arquivos de dados.
 
-**Commits anteriores.** e9c438b (critérios), 270898c (critérios da v0.2), f881436 (T05).
+**Commits da v0.2.** Testes: [c59aec4](https://github.com/madupedrosa06/CICLO-REDE-RECIFE/commit/c59aec45ecbca2f2b7e505f4912b56a1fb1ced19). Parte individual: [04239cb](https://github.com/madupedrosa06/CICLO-REDE-RECIFE/commit/04239cb191f0495c9f6ac5ec31ca673130383a7e).
+
+**Commits anteriores.** [e9c438b](https://github.com/madupedrosa06/CICLO-REDE-RECIFE/commit/e9c438bf55e3754b5c0a735ebf17443dbc4f7fc0) (critérios), [270898c](https://github.com/madupedrosa06/CICLO-REDE-RECIFE/commit/270898ca38503dcba8148a031869aa3ce0035907) (critérios da v0.2), [f881436](https://github.com/madupedrosa06/CICLO-REDE-RECIFE/commit/f881436ebfe331513169a6f8395dc920c1141486) (T05).

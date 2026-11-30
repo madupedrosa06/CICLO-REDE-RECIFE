@@ -8,4 +8,6 @@
 
 **Revisão da IA.** Conferi que, na exceção, o app não indica estação nenhuma e não some com a rota, como pede a RN14.
 
-**Commits anteriores.** 94f15e5 (escopo), a17d66e e 81cefe2 (testes).
+**Commits da v0.2.** Testes: [641450c](https://github.com/madupedrosa06/CICLO-REDE-RECIFE/commit/641450cd8ef183ce782759b9966f279c04500c97). Parte individual: [924f832](https://github.com/madupedrosa06/CICLO-REDE-RECIFE/commit/924f8324dd0b8705b372dc271ddb3a95058f022a).
+
+**Commits anteriores.** [94f15e5](https://github.com/madupedrosa06/CICLO-REDE-RECIFE/commit/94f15e5fa106175f64a4d5a2fba54aece5900b11) (escopo), [a17d66e](https://github.com/madupedrosa06/CICLO-REDE-RECIFE/commit/a17d66e295985c339b51c5da14dbac57d772e982) e [81cefe2](https://github.com/madupedrosa06/CICLO-REDE-RECIFE/commit/81cefe214b631237bb7c3b1a7b0993d37f37a762) (testes).

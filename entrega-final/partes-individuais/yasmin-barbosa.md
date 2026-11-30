@@ -8,4 +8,6 @@
 
 **Revisão da IA.** Conferi que o código compara o destino com todas as estações cadastradas, e não só com as da área, como diz a RN13.
 
-**Commits anteriores.** 52243fd (regras), ccaa569 (proposta da v0.2), bd2adb9 (T03).
+**Commits da v0.2.** Testes: [8e6eac2](https://github.com/madupedrosa06/CICLO-REDE-RECIFE/commit/8e6eac218f23ca5283f89ed3b64d268dc781033a). Parte individual: [06786b2](https://github.com/madupedrosa06/CICLO-REDE-RECIFE/commit/06786b20fda34505084b31bfe692d4e4258419cf).
+
+**Commits anteriores.** [52243fd](https://github.com/madupedrosa06/CICLO-REDE-RECIFE/commit/52243fd620ffc4439c6bb9d7b72c2e414c5f47dc) (regras), [ccaa569](https://github.com/madupedrosa06/CICLO-REDE-RECIFE/commit/ccaa569beed87bfb618dc28e652fce7410368322) (proposta da v0.2), [bd2adb9](https://github.com/madupedrosa06/CICLO-REDE-RECIFE/commit/bd2adb90e92b431cdd50e138c41786bb8c45c1c1) (T03).
